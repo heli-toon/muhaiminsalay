@@ -56,7 +56,7 @@ function Resume() {
               <div className="absolute -left-2 top-0 w-4 h-4 bg-orange-500 border-2 border-orange-600 rounded-full after:absolute after:inset-[-5px] after:rounded-full after:border-2 after:border-orange-400/70 after:animate-ping motion-reduce:after:animate-none"></div>
               <h4 className="text-orange-500 font-semibold">BSc. Data Science and Analytics</h4>
               <h5 className="bg-gray-950/95 border border-gray-900 inline-block px-3 py-1 text-sm font-semibold text-white rounded mb-2">
-                2026 - 2029
+                2026 - 2028
               </h5>
               <p className="italic text-gray-400">Ghana Communication Technology University</p>
               <p className="text-gray-300 pb-6">
@@ -79,11 +79,20 @@ function Resume() {
             <div className="border-l-2 border-orange-500 pl-5 pt-0 relative">
               <div className="absolute -left-2 top-0 w-4 h-4 bg-orange-500 border-2 border-orange-600 rounded-full"></div>
               <h4 className="text-orange-500 font-semibold">Certificates</h4>
-              <h5 className="bg-gray-950/95 border border-gray-900 inline-block px-3 py-1 text-sm font-semibold text-white rounded mb-2">
-                2021 - 2024
-              </h5>
-              <p className="italic text-gray-400">SoloLearn</p>
-              <p className="text-gray-300">HTML, CSS, JavaScript & Python</p>
+              <div className="pb-4">
+                <h5 className="bg-gray-950/95 border border-gray-900 inline-block px-3 py-1 text-sm font-semibold text-white rounded mb-2">
+                  2025
+                </h5>
+                <p className="italic text-gray-400">Web3 Switch Accelerate Program</p>
+                <p className="text-gray-300">AI & Blockchain Certification</p>
+              </div>
+              <div>
+                <h5 className="bg-gray-950/95 border border-gray-900 inline-block px-3 py-1 text-sm font-semibold text-white rounded mb-2">
+                  2021 - 2024
+                </h5>
+                <p className="italic text-gray-400">SoloLearn</p>
+                <p className="text-gray-300">HTML, CSS, JavaScript & Python</p>
+              </div>
             </div>
           </div>
 
