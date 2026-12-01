@@ -27,6 +27,10 @@
   * {
     @apply scroll-smooth;
   }
+
+  [id] {
+    scroll-margin-top: 5rem;
+  }
 }
 
 @layer utilities {

@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { Link } from "react-router-dom";
 import AOS from "aos";
 
 function Expertise() {
@@ -74,7 +75,7 @@ function Expertise() {
               data-aos="fade-up"
               data-aos-delay={service.delay}
             >
-              <a href="/#apps" className="block h-full">
+              <Link to="/portfolio#apps" className="block h-full">
                 <div className="bg-gray-950/95 rounded-lg p-8 h-full transition-all duration-300 border border-gray-900 hover:border-orange-500 hover:shadow-xl hover:shadow-orange-500/10 hover:-translate-y-2">
                   {/* Icon */}
                   <div className="mb-6">
@@ -99,7 +100,7 @@ function Expertise() {
                     <i className="bi bi-arrow-right text-sm group-hover:translate-x-2 transition-transform duration-300"></i>
                   </div>
                 </div>
-              </a>
+              </Link>
             </div>
           ))}
         </div>

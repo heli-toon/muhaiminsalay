@@ -27,7 +27,7 @@ function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
-        <div className="min-h-screen bg-slate-950/70 overflow-x-hidden">
+        <div className="min-h-screen bg-slate-950/70 overflow-x-clip">
           <Navbar />
           <Routes>
             <Route path="/portfolio" element={<Home />} />

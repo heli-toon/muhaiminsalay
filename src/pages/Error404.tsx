@@ -56,11 +56,11 @@ function ErrorPage() {
               Go Back Home
             </Link>
             <Link
-              to="/blog"
+              to="/portfolio"
               className="inline-flex items-center gap-2 bg-gray-800 hover:bg-gray-700 text-white font-semibold px-8 py-4 rounded-lg transition-all duration-300 border border-gray-700 hover:border-orange-500"
             >
-              <i className="bi bi-journal-text"></i>
-              Browse Blog
+              <i className="bi bi-person"></i>
+              View Portfolio
             </Link>
           </div>
 

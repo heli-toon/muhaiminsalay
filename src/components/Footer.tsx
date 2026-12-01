@@ -54,17 +54,17 @@ export default function Footer() {
             <h3 className="text-white font-bold text-lg mb-4">Useful Links</h3>
             <ul className="space-y-2 text-sm">
               <li>
-                <Link to="/#about" className="text-gray-400 hover:text-orange-500 transition-colors">
+                <Link to="/portfolio#about" className="text-gray-400 hover:text-orange-500 transition-colors">
                   About Me
                 </Link>
               </li>
               <li>
-                <Link to="/portfolio/#contact" className="text-gray-400 hover:text-orange-500 transition-colors">
+                <Link to="/portfolio#contact" className="text-gray-400 hover:text-orange-500 transition-colors">
                   Contacts
                 </Link>
               </li>
               <li>
-                <Link to="/salayverse/#" className="text-gray-400 hover:text-orange-500 transition-colors">
+                <Link to="/salayverse" className="text-gray-400 hover:text-orange-500 transition-colors">
                   Apps
                 </Link>
               </li>
@@ -138,9 +138,9 @@ export default function Footer() {
           </p>
           <p className="mt-2">
             Designed by{' '}
-            <a href="/" className="text-orange-500 hover:text-orange-600 font-semibold">
+            <Link to="/portfolio" className="text-orange-500 hover:text-orange-600 font-semibold">
               SALAY
-            </a>
+            </Link>
           </p>
         </div>
       </div>

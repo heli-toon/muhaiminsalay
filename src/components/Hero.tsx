@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 export default function Hero() {
   const handleContextMenu = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -42,13 +44,13 @@ export default function Hero() {
             </p>
 
             <div className="mt-6 flex flex-col sm:flex-row gap-3">
-              <a
-                href="/#apps"
+              <Link
+                to="/portfolio#apps"
                 className="inline-flex items-center justify-center gap-2 bg-[#f6700d] hover:bg-orange-600 text-black font-semibold rounded-md px-5 py-2.5 transition-colors"
               >
                 Explore My Work
                 <i className="bi bi-chevron-right text-base" />
-              </a>
+              </Link>
               <a
                 href="https://games.muhaiminsalay.tech/"
                 target="_blank"
@@ -59,13 +61,13 @@ export default function Hero() {
                 Play Games
                 <i className="bi bi-arrow-up-right text-xs opacity-75" />
               </a>
-              <a
-                href="/#contact"
+              <Link
+                to="/portfolio#contact"
                 className="inline-flex items-center justify-center gap-2 border border-white/20 hover:border-[#f6700d] text-white hover:text-[#f6700d] rounded-md px-5 py-2.5 transition-colors"
               >
                 Contact Me
                 <i className="bi bi-send text-base" />
-              </a>
+              </Link>
             </div>
 
             <div className="mt-6 flex items-center gap-4">

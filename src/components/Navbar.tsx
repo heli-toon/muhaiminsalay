@@ -25,13 +25,18 @@ export default function Navbar() {
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? 'bg-gray-950/95 backdrop-blur-sm shadow-lg' : 'bg-transparent'
+        isScrolled
+          ? 'bg-gray-950/95 backdrop-blur-sm shadow-lg'
+          : isMobileMenuOpen
+            ? 'bg-gray-950/95 backdrop-blur-sm shadow-lg md:bg-transparent md:backdrop-blur-none md:shadow-none'
+            : 'bg-transparent'
       }`}
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <Link
             to="/"
+            onClick={() => setIsMobileMenuOpen(false)}
             className="flex items-center gap-2 group"
             aria-label="Go to home"
           >

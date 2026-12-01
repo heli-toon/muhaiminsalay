@@ -292,7 +292,7 @@ export default function Salayverse() {
               <i className="bi bi-search text-xl"></i>
               <span className="text-xs mt-1">Search</span>
             </Link>
-            <Link to="/" className="flex flex-col items-center text-gray-400 hover:text-white transition-colors duration-300">
+            <Link to="/portfolio" className="flex flex-col items-center text-gray-400 hover:text-white transition-colors duration-300">
               <i className="bi bi-person text-xl"></i>
               <span className="text-xs mt-1">Profile</span>
             </Link>
