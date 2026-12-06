@@ -14,7 +14,7 @@ function ErrorPage() {
         <div className="text-center" data-aos="zoom-out">
           {/* Large 404 Text */}
           <div className="relative mb-8">
-            <h1 className="text-[12rem] md:text-[16rem] font-black text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-orange-600 leading-none select-none">
+            <h1 className="text-[clamp(6rem,26vw,12rem)] md:text-[16rem] font-black text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-orange-600 leading-none select-none">
               404
             </h1>
             <div className="absolute inset-0 flex items-center justify-center">
