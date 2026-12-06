@@ -19,6 +19,7 @@ import Prompts from './pages/Prompts';
 import PromptAdmin from './pages/PromptAdmin';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import TermsOfService from './pages/TermsOfService';
+import BusinessCard from './pages/BusinessCard';
 
 
 
@@ -31,6 +32,8 @@ function App() {
           <Navbar />
           <Routes>
             <Route path="/portfolio" element={<Home />} />
+            <Route path="/card" element={<BusinessCard />} />
+            <Route path="/business-card" element={<BusinessCard />} />
             <Route path="/skills" element={<Skills />} />
             <Route path="/" element={<Blog />} />
             <Route path="/blog" element={<Blog />} />

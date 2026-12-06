@@ -59,6 +59,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/card" className="text-gray-400 hover:text-orange-500 transition-colors">
+                  Business Card
+                </Link>
+              </li>
+              <li>
                 <Link to="/portfolio#contact" className="text-gray-400 hover:text-orange-500 transition-colors">
                   Contacts
                 </Link>

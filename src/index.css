@@ -24,12 +24,43 @@
     font-family: "Outfit", system-ui;
   }
 
+  ::selection {
+    background-color: rgba(246, 112, 13, 0.32);
+    color: #ffffff;
+  }
+
   * {
     @apply scroll-smooth;
   }
 
   [id] {
     scroll-margin-top: 5rem;
+  }
+}
+
+.card-perspective {
+  perspective: 1600px;
+}
+
+.card-preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.card-backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+@media print {
+  nav,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
   }
 }
 
