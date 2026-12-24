@@ -38,8 +38,8 @@ function ErrorPage() {
             data-aos="fade-up" 
             data-aos-delay="200"
           >
-            Oops! The page you're looking for seems to have wandered off into the digital void. 
-            Don't worry though, we'll help you find your way back.
+            This page doesn&apos;t exist. It may have moved, or the link might
+            be wrong. Use the buttons below to get back to the site.
           </p>
 
           {/* Action Buttons */}

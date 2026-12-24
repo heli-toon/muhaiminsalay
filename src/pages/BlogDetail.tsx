@@ -444,10 +444,9 @@ export default function BlogDetail() {
                     </a>
                   </div>
                   <p className="text-gray-400 text-sm italic">
-                    I'm a passionate web developer dedicated to crafting
-                    exceptional online experiences. With expertise in
-                    cutting-edge technologies, I create visually stunning and
-                    user-friendly websites and apps that drive results.
+                    I&apos;m a full-stack developer based in Accra. I build
+                    websites, web apps, and desktop tools for businesses, and I
+                    write here about what I learn along the way.
                   </p>
                 </div>
               </div>
@@ -455,7 +454,7 @@ export default function BlogDetail() {
               {/* Blogger Link */}
               <div className="mt-8 bg-gray-950/95 border border-gray-900 rounded-lg p-6 text-center">
                 <h3 className="text-xl font-semibold text-white mb-2">Read on Blogger</h3>
-                <p className="text-gray-400 mb-4">You can also view this and other blogs on my Blogger page.</p>
+                <p className="text-gray-400 mb-4">You can also read this and other posts on my Blogger page.</p>
                 <a 
                   href="https://stackedbymuhaimin.blogspot.com/" 
                   target="_blank" 

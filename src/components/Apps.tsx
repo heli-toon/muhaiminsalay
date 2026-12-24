@@ -63,7 +63,8 @@ function FeaturedApps({ apps, maxItems = 6 }: FeaturedAppsProps) {
               <span className="w-12 h-1 bg-orange-500 rounded-full"></span>
             </div>
             <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-              Explore our handpicked collection of innovative applications
+              A few apps and tools I&apos;ve built. Some run in your browser;
+              others install on your computer or phone.
             </p>
           </div>
 

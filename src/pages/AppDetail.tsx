@@ -166,9 +166,9 @@ export default function AppDetail() {
                 <div className="flex items-start space-x-3">
                   <i className="bi bi-exclamation-triangle text-yellow-500 text-xl"></i>
                   <div>
-                    <p className="text-yellow-500 font-semibold mb-1">Testing Phase</p>
+                    <p className="text-yellow-500 font-semibold mb-1">Still in Testing</p>
                     <p className="text-gray-400 text-sm mb-2">
-                      This app is currently in testing. You may encounter issues.
+                      This app is still in testing, so some features may not work yet. If something goes wrong, please report it.
                     </p>
                     <button
                       onClick={() => setShowIssueForm(true)}

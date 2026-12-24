@@ -10,7 +10,7 @@ import RecentBlogPosts from "../components/RecentBlogs";
 
 export default function Home() {
   useEffect(() => {
-    document.title = "Muhaimin Abdul Salay Kanton | Home";
+    document.title = "Salay Abdul Muhaimin Kanton | Web & Desktop App Developer";
   }, []);
 
   return (

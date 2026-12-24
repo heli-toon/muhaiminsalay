@@ -31,7 +31,7 @@ export default function Contact() {
     {
       icon: "bi bi-clock",
       title: "Freelance",
-      content: "Unavailable",
+      content: "Available",
       delay: 350
     }
   ];
@@ -43,7 +43,7 @@ export default function Contact() {
         <header className="text-center mb-16">
           <div className="mb-6">
             <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-              Get In Touch
+              Let&apos;s Talk About Your Project
             </h2>
             <div className="flex items-center justify-center gap-2">
               <span className="w-12 h-1 bg-orange-500 rounded-full"></span>
@@ -52,17 +52,19 @@ export default function Contact() {
             </div>
           </div>
           <p className="text-gray-400 max-w-3xl mx-auto leading-relaxed">
-            I have a proven track record of delivering high-quality results that always exceed expectations. 
-            I'm always up for a new challenge. Have any questions or feedback? I'd love to hear from you! 
-            Get in touch via email at{" "}
+            Need a website, web app, or a tool to help your business run
+            better? Tell me what you&apos;re trying to do and I&apos;ll give
+            you a clear answer on what I can build and what it will take.
+            Email me at{" "}
             <a href="mailto:muhaiminsalay@gmail.com" className="text-orange-500 hover:text-orange-600 transition-colors">
               muhaiminsalay@gmail.com
             </a>{" "}
-            or call me at{" "}
+            or call{" "}
             <a href="tel:+233535760503" className="text-orange-500 hover:text-orange-600 transition-colors">
               +233-53-576-0503
             </a>
-            . Alternatively, you can fill out the contact form below.
+            . You can also use the form below and I&apos;ll reply as soon as I
+            can.
           </p>
         </header>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">

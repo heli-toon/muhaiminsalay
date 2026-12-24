@@ -119,7 +119,8 @@ function RecentBlogPosts({ maxPosts = 3 }: RecentBlogPostsProps) {
               <span className="w-12 h-1 bg-orange-500 rounded-full"></span>
             </div>
             <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-              Latest insights and articles from my blog
+              I write about web development, tools I use, and things I run into
+              while building projects.
             </p>
           </div>
 

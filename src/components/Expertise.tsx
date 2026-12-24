@@ -9,39 +9,57 @@ function Expertise() {
 
   const services = [
     {
-      icon: "bi bi-code-slash",
-      title: "Web Development",
-      description: "From concept to launch, I design and develop custom websites tailored to your needs.",
+      icon: "bi bi-globe2",
+      title: "Business Websites",
+      description: "A clear website that tells customers who you are, what you sell, and how to reach you. I build it to work on phones, load fast on weak connections, and make it easy for people to contact you or buy.",
       delay: 100
     },
     {
       icon: "bi bi-paint-bucket",
-      title: "Frontend Website Redesigns",
-      description: "Breathe new life into your existing website with a modern, user-friendly redesign to boost your online presence.",
+      title: "Website Redesigns",
+      description: "Already have a site that feels dated or is hard to update? I can rebuild the front end with a clearer layout, better navigation, and a look that matches your business today.",
       delay: 100
     },
     {
-      icon: "bi bi-controller",
-      title: "Simple Web Apps & Games",
-      description: "Create engaging, robust, interactive web games & applications for entertainment or marketing purposes.",
+      icon: "bi bi-collection",
+      title: "Landing Pages & Product Showcases",
+      description: "A focused page for a launch, a service, or a product. I lay out the photos, details, and next step so visitors understand what you offer and how to get it.",
+      delay: 100
+    },
+    {
+      icon: "bi bi-window",
+      title: "Custom Web Apps",
+      description: "Tools built around how your business actually works: booking forms, order tracking, reports, or internal dashboards. You don't have to bend your process to fit a generic app.",
       delay: 200
     },
     {
-      icon: "bi bi-images",
-      title: "Showcase & Landing Pages",
-      description: "Showcase your products, services, or art with conversion-driven landing pages to boost your marketing efforts.",
-      delay: 200
-    },
-    {
-      icon: "bi bi-person-lines-fill",
+      icon: "bi bi-people",
       title: "CRM Tools",
-      description: "Streamline customer relationships with offline / online custom Customer Relationship Management solutions.",
+      description: "Keep customer details, follow-ups, and sales in one place instead of across notebooks and spreadsheets. I can build a simple web or desktop system for your team, including offline use if you need it.",
+      delay: 200
+    },
+    {
+      icon: "bi bi-pc-display",
+      title: "Desktop Apps",
+      description: "Windows, Linux, or Mac tools for work that doesn't fit well in a browser. I build them with Electron, Tkinter, or Flet and can package an installer for your team.",
+      delay: 200
+    },
+    {
+      icon: "bi bi-phone",
+      title: "Mobile Apps",
+      description: "Android and iOS apps built with React Native and Expo. Useful for field staff, customers, or a simple companion to your web system.",
       delay: 300
     },
     {
       icon: "bi bi-server",
-      title: "Django & Flask Backend",
-      description: "Leverage the power of Django / Flask to build robust, scalable backend solutions that drive business growth and innovation.",
+      title: "Backend & APIs",
+      description: "The part that stores your data and connects everything else. I build backends and APIs with Django, Flask, and Firebase, including logins, data storage, and connections to other services.",
+      delay: 300
+    },
+    {
+      icon: "bi bi-controller",
+      title: "Games & Interactive Demos",
+      description: "Browser games and interactive demos for promotions, events, or just for fun. I can build a small game that runs in the browser and works on phones.",
       delay: 300
     }
   ];
@@ -53,7 +71,7 @@ function Expertise() {
         <header className="text-center mb-16">
           <div className="mb-6">
             <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-              Expertise
+              Services
             </h2>
             <div className="flex items-center justify-center gap-2">
               <span className="w-12 h-1 bg-orange-500 rounded-full"></span>
@@ -62,7 +80,10 @@ function Expertise() {
             </div>
           </div>
           <p className="text-gray-400 text-lg max-w-3xl mx-auto leading-relaxed">
-            As a versatile web developer, I offer a range of services to help individuals and businesses establish a strong online presence:
+            I build websites, web apps, and desktop tools for businesses. Here
+            are some of the ways I can help. If you don&apos;t see what you
+            need, tell me what you&apos;re trying to do and I&apos;ll let you
+            know if I can help.
           </p>
         </header>
 
@@ -75,7 +96,7 @@ function Expertise() {
               data-aos="fade-up"
               data-aos-delay={service.delay}
             >
-              <Link to="/portfolio#apps" className="block h-full">
+              <Link to="/portfolio#contact" className="block h-full">
                 <div className="bg-gray-950/95 rounded-lg p-8 h-full transition-all duration-300 border border-gray-900 hover:border-orange-500 hover:shadow-xl hover:shadow-orange-500/10 hover:-translate-y-2">
                   {/* Icon */}
                   <div className="mb-6">
@@ -96,7 +117,7 @@ function Expertise() {
 
                   {/* Hover Arrow */}
                   <div className="mt-6 flex items-center text-orange-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <span className="text-sm font-medium mr-2">Learn more</span>
+                    <span className="text-sm font-medium mr-2">Talk about your project</span>
                     <i className="bi bi-arrow-right text-sm group-hover:translate-x-2 transition-transform duration-300"></i>
                   </div>
                 </div>

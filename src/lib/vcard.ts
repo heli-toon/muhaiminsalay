@@ -20,14 +20,14 @@ export const MUHAIMIN_VCARD: VCardContact = {
   fullName: 'Salay Abdul Muhaimin Kanton',
   firstName: 'Abdul Muhaimin',
   lastName: 'Salay Kanton',
-  title: 'Full-Stack Developer & Desktop Systems Creator',
+  title: 'Web & Desktop App Developer',
   organization: 'Salayverse',
   email: 'muhaiminsalay@gmail.com',
   phone: '+233535760503',
   website: 'https://www.muhaiminsalay.tech',
   city: 'Accra',
   country: 'Ghana',
-  note: 'Full-stack web applications, APIs, React, Django, Flask, Python desktop apps, and IoT.',
+  note: 'Websites, web apps, desktop tools, and APIs for businesses.',
 };
 
 export function buildVCardPayload(contact: VCardContact = MUHAIMIN_VCARD): string {

@@ -7,7 +7,7 @@ export const salayverseApps: SalayverseApp[] = [
     name: 'Playroom Games',
     icon: 'bi-controller',
     actualIcon: '/icons/playroom.svg',
-    description: 'A playful browser game catalogue for instant screen action. Play retro classics, puzzles, and arcade games directly in your browser.',
+    description: 'A collection of browser games you can play right away: retro classics, puzzles, and arcade games.',
     screenshotLinks: [
       '/screenshots/playroom.svg'
     ],
@@ -24,7 +24,7 @@ export const salayverseApps: SalayverseApp[] = [
     id: 'vectis',
     name: 'Vectis',
     icon: 'bi-cpu',
-    description: 'Ultra-lightweight multi-agent orchestration system with hierarchical delegation, budget controls, tool execution, and crash-resilient state management.',
+    description: 'A tool for running several AI agents together, with task handoffs, spending limits, tool use, and recovery if a run crashes.',
     screenshotLinks: [
       '/screenshots/vectis.svg'
     ],
@@ -43,7 +43,7 @@ export const salayverseApps: SalayverseApp[] = [
     name: 'DocSculptor',
     icon: 'bi-file-earmark-pdf',
     actualIcon: 'https://docsculptor.netlify.app/logo.png',
-    description: 'A modern, powerful Markdown and HTML to PDF converter studio with real-time preview and export.',
+    description: 'A browser tool that turns Markdown or HTML into a PDF, with a live preview before you export.',
     screenshotLinks: [
       '/screenshots/docsculptor.jpg'
     ],
@@ -61,7 +61,7 @@ export const salayverseApps: SalayverseApp[] = [
     name: 'LBSHS LMS',
     icon: 'bi-mortarboard',
     actualIcon: '/icons/LBSHSLMS.ico',
-    description: 'Learning Management System for LBSHS - Complete educational platform for managing courses, students, and academic resources.',
+    description: 'A desktop learning management system built for LBSHS to manage courses, students, and class materials.',
     screenshotLinks: [
       '/screenshots/lbshslms.png',
       '/screenshots/lbshslms2.png'
@@ -97,7 +97,7 @@ export const salayverseApps: SalayverseApp[] = [
     id: 'adai',
     name: 'ADAI',
     icon: 'bi-magic',
-    description: 'AI Design Aesthetic Inspiration — a searchable visual collection of 13 design aesthetic references and reusable AI UI prompts.',
+    description: 'A searchable collection of 13 design styles and reusable prompts you can use to get similar looks from AI tools.',
     screenshotLinks: [
       '/screenshots/adai.svg'
     ],
@@ -114,7 +114,7 @@ export const salayverseApps: SalayverseApp[] = [
     id: 'sikanscan',
     name: 'Sika Scan',
     icon: 'bi-receipt',
-    description: 'Offline AI bookkeeping assistant for market traders using Gemma Vision to extract transaction data from physical receipts and ledgers.',
+    description: 'An offline bookkeeping tool for market traders. It uses Gemma Vision to read receipts and paper ledgers and pull out transaction details.',
     screenshotLinks: [
       '/screenshots/sikanscan.svg'
     ],
@@ -131,7 +131,7 @@ export const salayverseApps: SalayverseApp[] = [
     id: 'trackops',
     name: 'TrackOps',
     icon: 'bi-wallet2',
-    description: 'Cross-platform mobile expense tracker built with React Native, Expo, and Firebase Auth for tracking balances and spending trends.',
+    description: 'A mobile expense tracker for Android and iOS that helps you follow balances and spending over time.',
     screenshotLinks: [
       '/screenshots/trackops.svg'
     ],
@@ -149,7 +149,7 @@ export const salayverseApps: SalayverseApp[] = [
     name: 'E-Club GCTU',
     actualIcon: 'https://eclubgctu.online/ehub.png',
     icon: 'bi-star',
-    description: 'The Entrepreneurship and Innovation Club of GCTU is dedicated to fostering innovation and entrepreneurial spirit among students.',
+    description: "Website for the Entrepreneurship and Innovation Club at GCTU.",
     screenshotLinks: [
       '/screenshots/eclubgctu.png'
     ],
@@ -165,7 +165,7 @@ export const salayverseApps: SalayverseApp[] = [
     id: 'omnichat',
     name: 'OmniChat',
     icon: 'bi-chat-dots',
-    description: 'Automata Theory AI Chatbot web app for learning formal languages, DFAs, NFAs, and solving computational theory problems.',
+    description: 'An AI study helper for automata theory and formal languages, covering topics like DFAs, NFAs, and computational theory problems.',
     screenshotLinks: [
       '/screenshots/omnichat.svg'
     ],
@@ -182,7 +182,7 @@ export const salayverseApps: SalayverseApp[] = [
     name: 'Jayshoecare',
     actualIcon: '/icons/jayshoecare.png',
     icon: 'bi-bootstrap',
-    description: "Jay's Shoecare Website Showcase - sneakers just like new. Sneaker restoration and maintenance services.",
+    description: "A showcase website for Jay's Shoecare, a sneaker restoration and maintenance service.",
     screenshotLinks: [
       '/screenshots/jayshoecare.png'
     ],
@@ -198,7 +198,7 @@ export const salayverseApps: SalayverseApp[] = [
     id: 'space-neon-plasma',
     name: 'Space Neon Plasma',
     icon: 'bi-palette',
-    description: 'An ultra-minimal, high-contrast dark theme for KDE Plasma designed for performance and aesthetic clarity with neon orange accents.',
+    description: 'A minimalist dark theme for KDE Plasma with high contrast and neon orange accents.',
     screenshotLinks: [
       '/screenshots/space-neon-plasma.png'
     ],
@@ -215,7 +215,7 @@ export const salayverseApps: SalayverseApp[] = [
     name: 'Verba',
     actualIcon: '/icons/verbaicon.png',
     icon: 'bi-book',
-    description: 'Depth and authenticity in your searches — a modern dictionary web app with full phonetic breakdowns and synonyms.',
+    description: 'A dictionary web app with pronunciations, definitions, and synonyms.',
     screenshotLinks: [
       '/screenshots/verba.svg'
     ],
@@ -231,7 +231,7 @@ export const salayverseApps: SalayverseApp[] = [
     id: 'pdf-ops',
     name: 'PDF-Ops',
     icon: 'bi-file-earmark-text',
-    description: 'Desktop PDF operations suite for Windows. Edit, convert, merge, split, and secure PDF documents locally.',
+    description: 'A Windows desktop app for working with PDFs: edit, convert, merge, split, and lock documents on your own computer.',
     screenshotLinks: [
       '/screenshots/pdf-ops.svg'
     ],
@@ -248,7 +248,7 @@ export const salayverseApps: SalayverseApp[] = [
     id: 'downloadsorter',
     name: 'Downloads Sorter',
     icon: 'bi-folder-symlink',
-    description: 'Automated Python script that organizes cluttered download directories into tidy categories based on file extensions.',
+    description: 'A small Python script that sorts a messy Downloads folder into subfolders by file type.',
     screenshotLinks: [
       '/screenshots/downloadsorter.svg'
     ],
@@ -267,7 +267,7 @@ export const salayverseApps: SalayverseApp[] = [
     name: 'Pulsenetio',
     icon: 'bi-heart-pulse',
     actualIcon: '/icons/pulsenetio.png',
-    description: 'Reflecting the heartbeat of social interactions. A lightweight social media web platform built with Django.',
+    description: 'A lightweight social media web app built with Django.',
     screenshotLinks: [
       '/screenshots/pulsenetio.png'
     ],
@@ -285,7 +285,7 @@ export const salayverseApps: SalayverseApp[] = [
     name: 'DripStar',
     actualIcon: 'https://dripstar.netlify.app/images/neonshoeonly.png',
     icon: 'bi-star',
-    description: "Drip Star - It's time to ignite your sole. Online store showcase for premium shoes and apparel.",
+    description: 'A store showcase for a premium sneaker and apparel brand.',
     screenshotLinks: [
       '/screenshots/dripstar.png'
     ],
@@ -301,7 +301,7 @@ export const salayverseApps: SalayverseApp[] = [
     id: 'voxqui',
     name: 'Voxqui',
     icon: 'bi-volume-up',
-    description: 'TTS App - Convert text to natural-sounding speech across multiple language voices.',
+    description: 'A text-to-speech app that reads text aloud in multiple voices and languages.',
     screenshotLinks: [
       '/screenshots/voxqui.png'
     ],
@@ -319,7 +319,7 @@ export const salayverseApps: SalayverseApp[] = [
     name: 'TypeRush',
     icon: 'bi-keyboard',
     actualIcon: '/icons/typerush.ico',
-    description: 'Fast-paced desktop typing game to improve your typing speed, rhythm, and accuracy with custom levels.',
+    description: 'A desktop typing game for practising speed, rhythm, and accuracy, with custom levels.',
     screenshotLinks: [
       '/screenshots/typerush.png'
     ],
@@ -336,7 +336,7 @@ export const salayverseApps: SalayverseApp[] = [
     name: 'Ballance',
     icon: 'bi-circle',
     actualIcon: 'https://heli-toon.github.io/kantonminiprojects/ballance/favicon.png',
-    description: 'Fun physics-based ball balancing web game with challenging levels and obstacles.',
+    description: 'A browser game where you balance a ball through levels and obstacles.',
     screenshotLinks: [
       '/screenshots/ballance.png'
     ],
@@ -353,7 +353,7 @@ export const salayverseApps: SalayverseApp[] = [
     name: 'Ball Blaster 2',
     icon: 'bi-bullseye',
     actualIcon: 'https://heli-toon.github.io/kantonminiprojects/BallBlaster2/js/favicon.png',
-    description: 'Action-packed ball shooting arcade game with power-ups and progressive difficulty.',
+    description: 'An arcade shooter where you blast balls with power-ups and harder levels as you go.',
     screenshotLinks: [
       '/screenshots/ballblaster2.jpg'
     ],

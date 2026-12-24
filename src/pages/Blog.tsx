@@ -104,7 +104,8 @@ export default function Blog() {
           </div>
           <h1 className="text-5xl font-bold text-white mb-4">Blog</h1>
           <p className="text-xl text-gray-400 mb-4">
-            Explore my articles on IT, web development, and beyond.
+            I write about web development, software tools, and things I learn
+            while building projects.
           </p>
           <a 
             href="https://stackedbymuhaimin.blogspot.com/" 

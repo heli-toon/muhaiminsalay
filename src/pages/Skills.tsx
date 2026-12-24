@@ -107,7 +107,8 @@ export default function Skills() {
                 </div>
               </div>
               <p className="text-xl text-gray-400">
-                  A comprehensive overview of my technical expertise
+                The languages, frameworks, and tools I use to build websites,
+                web apps, and desktop software for businesses.
               </p>
             </header>
           </div>
@@ -148,12 +149,14 @@ export default function Skills() {
           <div data-aos="fade-up" className="mt-20 text-center">
             <div className="bg-gray-950/95 border-gray-900 border rounded-lg p-8 max-w-2xl mx-auto">
               <h3 className="text-2xl font-bold text-white mb-4">
-                Always Learning
+                How I Choose Tools
               </h3>
               <p className="text-gray-400">
-                I&apos;m constantly expanding my skillset and staying
-                up-to-date with the latest technologies and industry best
-                practices. The tech world moves fast, and so do I.
+                I pick up new tools when a project calls for them. If your
+                business already uses a particular stack, tell me and
+                I&apos;ll work with it where it makes sense. I&apos;d rather
+                choose the simplest tool that gets the job done than chase
+                whatever is new.
               </p>
             </div>
           </div>

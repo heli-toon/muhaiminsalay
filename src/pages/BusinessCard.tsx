@@ -133,7 +133,7 @@ export default function BusinessCard() {
       try {
         await navigator.share({
           title: 'Salay Abdul Muhaimin Kanton — Business Card',
-          text: 'Full-Stack Developer & Desktop Systems Creator · Accra, Ghana',
+          text: 'Websites, web apps, and desktop tools for businesses · Accra, Ghana',
           url: CARD_URL,
         });
         return;
@@ -183,7 +183,7 @@ export default function BusinessCard() {
               Salay Abdul Muhaimin Kanton
             </h1>
             <p className="mt-3 text-sm sm:text-base text-gray-300 leading-relaxed">
-              Full-Stack Developer &amp; Desktop Systems Creator &middot; Accra, Ghana
+              Websites, web apps &amp; desktop tools for businesses &middot; Accra, Ghana
             </p>
           </header>
 
@@ -314,7 +314,7 @@ export default function BusinessCard() {
                           <span className="block">Muhaimin Kanton</span>
                         </h2>
                         <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm font-medium tracking-wide text-[#f6700d]">
-                          Full-Stack Developer &amp; Desktop Creator
+                          Websites, Web Apps &amp; Desktop Tools
                         </p>
                       </div>
 
@@ -413,7 +413,7 @@ export default function BusinessCard() {
                           </div>
 
                           <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#f8f4ec]">
-                            Web apps, APIs, desktop software, and IoT systems built with clarity and care.
+                            Websites, web apps, desktop tools, and APIs for businesses.
                           </p>
 
                           <div className="mt-3 flex flex-wrap gap-1.5">
@@ -563,9 +563,10 @@ export default function BusinessCard() {
               </div>
 
               <p className="text-gray-300 text-sm sm:text-base leading-7 max-w-[65ch]">
-                Full-stack web and desktop software creator building reliable products
-                with React, TypeScript, Django, Flask, Python, and Electron—alongside
-                applied advisory experience in AI prototypes and data workflows at PwC Ghana.
+                I build websites, web apps, and desktop tools for businesses
+                using React, TypeScript, Django, Flask, Python, and Electron. I
+                also worked on AI prototypes and data workflows at PwC Ghana as
+                an advisory technology intern.
               </p>
 
               <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-white/10 text-sm">
@@ -667,7 +668,7 @@ export default function BusinessCard() {
               Salay Abdul Muhaimin Kanton
             </p>
             <p className="text-[10px] font-medium text-[#a33d00] mt-0.5">
-              Full-Stack Developer &amp; Desktop Creator
+              Websites, Web Apps &amp; Desktop Tools
             </p>
           </div>
           <div className="pt-2 border-t border-neutral-200 flex items-center justify-between text-[8.5px] text-neutral-700">

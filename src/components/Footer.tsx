@@ -31,8 +31,8 @@ export default function Footer() {
               />
             </Link>
             <p className="text-gray-400 text-sm mt-4">
-              Ideas brought to life, with every line of code, every collaboration,
-              every decision to create something truly remarkable.
+              Websites, web apps, and desktop tools for businesses. Based in
+              Accra, Ghana.
             </p>
             <div className="flex space-x-4 mt-4">
               {socialLinks.map((link) => (
@@ -103,14 +103,27 @@ export default function Footer() {
           </div>
 
 
-          {/* Expertise */}
+          {/* Services */}
           <div>
-            <h3 className="text-white font-bold text-lg mb-4">Expertise</h3>
+            <h3 className="text-white font-bold text-lg mb-4">Services</h3>
             <ul className="space-y-2 text-sm">
-              <li className="text-gray-400 hover:text-orange-500 transition-colors cursor-pointer">Desktop Apps</li>
-              <li className="text-gray-400 hover:text-orange-500 transition-colors cursor-pointer">Web Apps</li>
-              <li className="text-gray-400 hover:text-orange-500 transition-colors cursor-pointer">Websites</li>
-              <li className="text-gray-400 hover:text-orange-500 transition-colors cursor-pointer">APIs</li>
+              {[
+                { label: 'Business Websites', hash: '#services' },
+                { label: 'Web Apps', hash: '#services' },
+                { label: 'Desktop Apps', hash: '#services' },
+                { label: 'Mobile Apps', hash: '#services' },
+                { label: 'CRM Tools', hash: '#services' },
+                { label: 'Backend & APIs', hash: '#services' },
+              ].map((service) => (
+                <li key={service.label}>
+                  <Link
+                    to={`/portfolio${service.hash}`}
+                    className="text-gray-400 hover:text-orange-500 transition-colors"
+                  >
+                    {service.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 

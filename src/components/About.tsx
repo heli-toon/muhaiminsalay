@@ -22,30 +22,31 @@ export default function About() {
                 <span className="text-[#f97316] font-semibold">
                   Salay Abdul Muhaimin Kanton
                 </span>
-                , a passionate full-stack developer and desktop application
-                creator with a strong foundation in both frontend and backend
-                development. With 3 years of learning and building experience, I
-                specialize in creating dynamic websites using{" "}
+                . I&apos;m a full-stack developer based in Accra, and I&apos;ve
+                spent the last 3 years learning and building software. I make
+                websites and web apps with{" "}
                 <span className="text-white">React, React Native, HTML + CSS</span>{" "}
-                and <span className="text-white">JavaScript</span> for the
-                frontends, and <span className="text-white">Django, Flask</span>{" "}
-                and <span className="text-white">Firebase</span> for backends.
+                and <span className="text-white">JavaScript</span> on the front
+                end, and <span className="text-white">Django, Flask</span> and{" "}
+                <span className="text-white">Firebase</span> on the back end.
               </p>
               <p className="text-gray-400 mb-6 leading-relaxed">
-                I also have a keen interest in exploring the world of Internet of
-                Things (IoT) with{" "}
-                <span className="text-white">Arduino</span> and{" "}
-                <span className="text-white">Raspberry Pi</span>. Additionally, I
-                develop desktop applications using{" "}
+                I also build desktop apps with{" "}
                 <span className="text-white">Tkinter, Flet</span> (Python) and{" "}
-                <span className="text-white">Electron</span> (JavaScript),
-                bringing my ideas to life on the desktop.
+                <span className="text-white">Electron</span> (JavaScript), and
+                I&apos;m learning more about{" "}
+                <span className="text-white">Arduino</span> and{" "}
+                <span className="text-white">Raspberry Pi</span> projects.
               </p>
               <p className="text-gray-400 mb-10 leading-relaxed">
-                I believe that determination, curiosity, and self-discipline are
-                essential qualities for success in any field. I embody these
-                values in my approach to web development and software creation,
-                constantly seeking new challenges and opportunities to grow.
+                Most of my work starts with a practical problem: a business
+                spending too much time on manual data entry, customer records
+                spread across notebooks and spreadsheets, or a website that
+                doesn&apos;t make it clear what the business offers. I like
+                building simple tools that take that work off people&apos;s
+                hands. If you&apos;re not sure what you need yet, tell me
+                what&apos;s slowing you down and I&apos;ll help you work out the
+                right approach.
               </p>
             </div>
           </header>

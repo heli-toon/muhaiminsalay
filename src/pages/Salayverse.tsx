@@ -48,12 +48,13 @@ export default function Salayverse() {
         <div data-aos="fade-up" className="text-center mb-12">
           <h1 className="text-5xl font-bold text-white mb-4">Salayverse</h1>
           <p className="text-xl text-gray-400">
-            Your digital marketplace for apps and games
+            Apps, games, and tools I&apos;ve built. Try them in your browser or
+            download them for your computer or phone.
           </p>
         </div>
 
         <div data-aos="fade-up" className="mb-12">
-          <h2 className="text-2xl font-bold text-white mb-6">Recommended for you</h2>
+          <h2 className="text-2xl font-bold text-white mb-6">Featured apps</h2>
           <div className="relative overflow-hidden">
             <div className="flex space-x-6 overflow-x-auto pb-4 snap-x snap-mandatory scrollbar-hide">
               {randomApps.map((app) => (

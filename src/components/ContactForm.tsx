@@ -13,7 +13,7 @@ export default function ContactForm() {
           </div>
           <h3 className="text-xl font-semibold text-white mb-2">Message Sent!</h3>
           <p className="text-gray-400">
-            Thanks for sending us a message! We'll get back to you as fast as we can.
+            Thanks for your message. I&apos;ll get back to you as soon as I can.
           </p> 
         </div>
       </div>
@@ -38,7 +38,7 @@ export default function ContactForm() {
               type="text"
               name="name"
               className="w-full bg-gray-900 text-white px-4 py-3 rounded-lg border border-gray-700 focus:outline-none focus:border-orange-500 transition-colors"
-              placeholder="John Doe"
+              placeholder="Ama Mensah"
               autoComplete="name"
               required
             />
@@ -54,7 +54,7 @@ export default function ContactForm() {
               type="email"
               name="email"
               className="w-full bg-gray-900 text-white px-4 py-3 rounded-lg border border-gray-700 focus:outline-none focus:border-orange-500 transition-colors"
-              placeholder="john@example.com"
+              placeholder="ama@company.com"
               autoComplete="email"
               required
             />
@@ -71,7 +71,7 @@ export default function ContactForm() {
             type="text"
             name="subject"
             className="w-full bg-gray-900 text-white px-4 py-3 rounded-lg border border-gray-700 focus:outline-none focus:border-orange-500 transition-colors"
-            placeholder="How can I help you?"
+            placeholder="Website, web app, or something else?"
           />
           <ValidationError prefix="Subject" field="subject" errors={state.errors} />
         </div>
@@ -85,7 +85,7 @@ export default function ContactForm() {
             name="message"
             rows={6}
             className="w-full bg-gray-900 text-white px-4 py-3 rounded-lg border border-gray-700 focus:outline-none focus:border-orange-500 transition-colors resize-none"
-            placeholder="Your message here..."
+            placeholder="Tell me a bit about your project, what you need it to do, and your timeline."
             required
             spellCheck
           />

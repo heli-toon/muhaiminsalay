@@ -39,8 +39,7 @@ export default function Hero() {
             </h1>
 
             <p className="mt-4 text-gray-300 leading-7 max-w-2xl">
-              I build reliable, performant web apps and APIs with attention to UX and detail.
-              Clean architecture, great DX, and maintainable code—shipped with care.
+              I build websites, web apps, and desktop tools for businesses. You might need a site that brings in customers, a custom tool that replaces a messy spreadsheet, or the backend that keeps your data in one place. I can take it from first idea to launch.
             </p>
 
             <div className="mt-6 flex flex-col sm:flex-row gap-3">
@@ -65,7 +64,7 @@ export default function Hero() {
                 to="/portfolio#contact"
                 className="inline-flex items-center justify-center gap-2 border border-white/20 hover:border-[#f6700d] text-white hover:text-[#f6700d] rounded-md px-5 py-2.5 transition-colors"
               >
-                Contact Me
+                Start a Project
                 <i className="bi bi-send text-base" />
               </Link>
             </div>
