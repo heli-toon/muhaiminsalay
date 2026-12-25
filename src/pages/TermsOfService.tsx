@@ -1,12 +1,11 @@
-import { useEffect } from "react";
+import { Head } from "vite-react-ssg";
 
 export default function TermsOfService() {
-  useEffect(() => {
-    document.title = "Terms of Service | Salay Kanton";
-  }, []);
-
   return (
     <section className="bg-gray-900/40 min-h-screen pt-24 pb-20 px-4 sm:px-6 lg:px-8">
+      <Head>
+        <title>Terms of Service | Salay Kanton</title>
+      </Head>
       <div className="container mx-auto max-w-4xl">
         <header className="mb-8">
           <h1 className="text-4xl sm:text-5xl font-bold text-white">Terms of Service</h1>

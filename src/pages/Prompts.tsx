@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
-// import { Link } from "react-router-dom";
-import { collection, getDocs } from "firebase/firestore";
-
-import { db } from "../lib/firebase";
+import { useLoaderData } from "react-router-dom";
+import { Head } from "vite-react-ssg";
+import { fetchPrompts } from "../lib/content";
 
 type PromptModel =
   | "All"
@@ -24,12 +23,6 @@ type PromptDoc = {
   models: PromptModel[];
 };
 
-const toSafeText = (value: unknown, fallback = ""): string => {
-  if (typeof value === "string") return value;
-  if (typeof value === "number" || typeof value === "boolean") return String(value);
-  return fallback;
-};
-
 const MODEL_ICONS: Record<PromptModel, { label: string; icon: string }> = {
   All: { label: "All", icon: "bi bi-diagram-3" },
   ChatGPT: { label: "ChatGPT", icon: "bi bi-chat-dots" },
@@ -43,93 +36,41 @@ const MODEL_ICONS: Record<PromptModel, { label: string; icon: string }> = {
   minimax: { label: "minimax", icon: "bi bi-collection" },
 };
 
-const normalizeModel = (value: string): PromptModel | null => {
-  const v = value.trim();
-  const lower = v.toLowerCase();
-
-  if (v === "All") return "All";
-  if (v === "ChatGPT") return "ChatGPT";
-  if (v === "Claude") return "Claude";
-  if (v === "Deepseek") return "Deepseek";
-  if (v === "Gemini") return "Gemini";
-  if (v === "Meta") return "Meta";
-  if (v === "Kimi") return "Kimi";
-  if (v === "GLM") return "GLM";
-  if (v === "Zai") return "Zai";
-  if (v === "minimax") return "minimax";
-
-  if (lower === "chatgpt") return "ChatGPT";
-  if (lower === "claude") return "Claude";
-  if (lower === "deepseek") return "Deepseek";
-  if (lower === "gemini") return "Gemini";
-  if (lower === "meta") return "Meta";
-  if (lower === "kimi") return "Kimi";
-  if (lower === "glm") return "GLM";
-  if (lower === "zai") return "Zai";
-  if (lower === "minimax") return "minimax";
-
-  return null;
-};
-
-const safeModels = (models: unknown): PromptModel[] => {
-  if (!Array.isArray(models)) return ["All"];
-  const mapped: PromptModel[] = [];
-  for (const m of models) {
-    if (typeof m !== "string") continue;
-    const nm = normalizeModel(m);
-    if (nm) mapped.push(nm);
-  }
-
-  return mapped.length ? mapped : ["All"];
-};
-
 export default function Prompts() {
-  const [loading, setLoading] = useState(true);
-  const [prompts, setPrompts] = useState<PromptDoc[]>([]);
+  const loaderData = useLoaderData() as { prompts?: PromptDoc[] } | undefined;
+  const [loading, setLoading] = useState(loaderData?.prompts === undefined);
+  const [prompts, setPrompts] = useState<PromptDoc[]>(() => loaderData?.prompts ?? []);
   const [selectedModel, setSelectedModel] = useState<PromptModel>("All");
   const [query, setQuery] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
-
-
   useEffect(() => {
-    document.title = "Muhaimin Salay | Prompts";
-  }, []);
+    let cancelled = false;
 
-  useEffect(() => {
-    const fetchPrompts = async () => {
-      setLoading(true);
+    const loadPrompts = async () => {
       setError(null);
       try {
-        const snap = await getDocs(collection(db, "prompts"));
-
-
-        const data: PromptDoc[] = snap.docs.map((d) => {
-          const raw = d.data() as any;
-          const promptText = toSafeText(raw.promptText ?? raw.prompt, "");
-          const models = safeModels(raw.models ?? raw.model ?? raw.supportedModels);
-          return {
-            id: d.id,
-            title: toSafeText(raw.title, "Untitled"),
-            promptText,
-            description: toSafeText(raw.description, ""),
-            models,
-          };
-        });
-
-        setPrompts(data);
-      } catch (e: any) {
+        const data = await fetchPrompts();
+        if (!cancelled) setPrompts(data);
+      } catch (e: unknown) {
         console.error("Failed to fetch prompts", e);
-        setError(e?.message ? String(e.message) : "Failed to fetch prompts");
-        setPrompts([]);
+        if (!cancelled && loaderData?.prompts === undefined) {
+          setError(
+            e instanceof Error && e.message ? e.message : "Failed to fetch prompts"
+          );
+          setPrompts([]);
+        }
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     };
 
-    fetchPrompts();
-  }, []);
+    loadPrompts();
+    return () => {
+      cancelled = true;
+    };
+  }, [loaderData]);
 
   const models = useMemo<PromptModel[]>(
     () => [
@@ -192,6 +133,10 @@ export default function Prompts() {
 
   return (
     <section className="bg-gray-900/40 min-h-screen pt-24 pb-20 px-4 sm:px-6 lg:px-8">
+      <Head>
+        <title>Muhaimin Salay | Prompts</title>
+        <meta name="description" content="Browse and copy prompts for your favorite AI models." />
+      </Head>
       <div className="container mx-auto max-w-6xl">
         <div className="text-center mb-10">
           <h1 className="text-4xl sm:text-5xl font-bold text-white mb-3">Prompts</h1>

@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useAuth, isAdminEmail, ADMIN_EMAILS } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
+import { Head } from "vite-react-ssg";
 
 export default function Login() {
   const { googleLogin, googleRedirectLogin, currentUser } = useAuth() || {};
@@ -53,6 +54,11 @@ export default function Login() {
 
   return (
     <section className="bg-black/40 min-h-[calc(100vh-4rem)] flex items-center justify-center py-12 px-4">
+      <Head>
+        <title>Sign In | Muhaimin Salay</title>
+        <meta name="description" content="Sign in to manage content on muhaiminsalay.tech." />
+        <meta name="robots" content="noindex" />
+      </Head>
       <div className="bg-gray-950/95 border-gray-900 w-full max-w-md mx-auto border rounded-lg p-6 shadow-lg">
         <div className="flex items-center justify-center mb-6">
           <img

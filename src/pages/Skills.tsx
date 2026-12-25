@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { Head } from "vite-react-ssg";
 import AOS from "aos";
 
 export default function Skills() {
@@ -92,6 +93,13 @@ export default function Skills() {
 
   return (
     <>
+      <Head>
+        <title>Skills &amp; Technologies | Salay Kanton</title>
+        <meta
+          name="description"
+          content="The languages, frameworks, and tools I use to build websites, web apps, and desktop software for businesses."
+        />
+      </Head>
       <section className="bg-black/40 py-20 px-4 sm:px-6 lg:px-8 min-h-screen">
         <div className="container mx-auto">
           <div data-aos="fade-up" className="text-center mb-16">

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Head } from 'vite-react-ssg';
 import QrCodeSvg from '../components/QrCodeSvg';
 import { downloadVCard } from '../lib/vcard';
 
@@ -76,8 +77,6 @@ export default function BusinessCard() {
   const stageRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    document.title = 'Salay Abdul Muhaimin Kanton | Business Card';
-
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (mediaQuery.matches) {
       setTiltEnabled(false);
@@ -153,6 +152,13 @@ export default function BusinessCard() {
 
   return (
     <>
+      <Head>
+        <title>Salay Abdul Muhaimin Kanton | Business Card</title>
+        <meta
+          name="description"
+          content="Digital business card for Salay Abdul Muhaimin Kanton — websites, web apps, and desktop tools for businesses in Accra, Ghana."
+        />
+      </Head>
       <main className="no-print relative min-h-screen bg-[#07070a] text-gray-100 pt-24 pb-20 overflow-x-clip">
         {/* Ambient architectural desk spotlight */}
         <div

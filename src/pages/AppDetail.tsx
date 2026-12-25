@@ -1,15 +1,30 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
+import { Head } from 'vite-react-ssg';
 import AOS from 'aos';
 import { salayverseApps } from '../data/salayverseApps';
-import { type SalayverseApp } from '../types';
 import AppIcon from '../components/AppIcon';
 import ScreenshotImage from '../components/ScreenshotImage';
 
+const detectOS = (): string | null => {
+  if (typeof window === 'undefined') return null;
+  const userAgent = window.navigator.userAgent.toLowerCase();
+  if (userAgent.includes('win')) return 'Windows';
+  if (userAgent.includes('mac')) return 'MacOS';
+  if (userAgent.includes('linux')) return 'Linux';
+  if (userAgent.includes('android')) return 'Android';
+  if (userAgent.includes('iphone') || userAgent.includes('ipad')) return 'iOS';
+  return null;
+};
+
 export default function AppDetail() {
   const { id } = useParams();
-  const [app, setApp] = useState<SalayverseApp | null>(null);
-  const [selectedPlatform, setSelectedPlatform] = useState<string>('');
+  const app = salayverseApps.find((a) => a.id === id) ?? null;
+
+  const [selectedPlatform, setSelectedPlatform] = useState<string>(() => {
+    if (!app) return '';
+    return Object.keys(app.availablePlatforms)[0] ?? '';
+  });
   const [currentScreenshot, setCurrentScreenshot] = useState(0);
   const [showIssueForm, setShowIssueForm] = useState(false);
 
@@ -17,30 +32,20 @@ export default function AppDetail() {
     AOS.init({
       duration: 800,
       once: true,
-      easing: 'ease-out'
+      easing: 'ease-out',
     });
 
-    const foundApp = salayverseApps.find(a => a.id === id);
-    if (foundApp) {
-      setApp(foundApp);
+    setCurrentScreenshot(0);
+
+    if (app) {
       const detectedPlatform = detectOS();
-      if (detectedPlatform && foundApp.availablePlatforms[detectedPlatform]) {
+      if (detectedPlatform && app.availablePlatforms[detectedPlatform]) {
         setSelectedPlatform(detectedPlatform);
       } else {
-        setSelectedPlatform(Object.keys(foundApp.availablePlatforms)[0]);
+        setSelectedPlatform(Object.keys(app.availablePlatforms)[0] ?? '');
       }
     }
-  }, [id]);
-
-  const detectOS = (): string | null => {
-    const userAgent = window.navigator.userAgent.toLowerCase();
-    if (userAgent.includes('win')) return 'Windows';
-    if (userAgent.includes('mac')) return 'MacOS';
-    if (userAgent.includes('linux')) return 'Linux';
-    if (userAgent.includes('android')) return 'Android';
-    if (userAgent.includes('iphone') || userAgent.includes('ipad')) return 'iOS';
-    return null;
-  };
+  }, [id, app]);
 
   const handleDownload = () => {
     if (app && selectedPlatform && app.availablePlatforms[selectedPlatform]) {
@@ -66,6 +71,10 @@ export default function AppDetail() {
   if (!app) {
     return (
       <div className="bg-black/40 min-h-screen pt-24 flex items-center justify-center">
+        <Head>
+          <title>App Not Found | Salayverse</title>
+          <meta name="robots" content="noindex" />
+        </Head>
         <div className="text-center">
           <p className="text-gray-400 mb-4">App not found</p>
           <Link to="/salayverse" className="text-[#f6700d] hover:text-[#EA3500]">
@@ -78,6 +87,10 @@ export default function AppDetail() {
 
   return (
     <div className="bg-black/40 min-h-screen pt-24 pb-20 px-4 sm:px-6 lg:px-8">
+      <Head>
+        <title>{app.name} | Salayverse</title>
+        <meta name="description" content={app.description} />
+      </Head>
       <div className="container mx-auto max-w-6xl">
         <Link
           to="/salayverse"

@@ -2,7 +2,7 @@ import { initializeApp } from "firebase/app";
 import { getFirestore } from "firebase/firestore";
 import { getAuth } from "firebase/auth";
 
-const firebaseConfig = {
+export const firebaseConfig = {
   apiKey: "AIzaSyCaklaDBLRDjNnUfgF2sDS_rEQEO3budA4",
   authDomain: "muhaiminsalay.firebaseapp.com",
   projectId: "muhaiminsalay",

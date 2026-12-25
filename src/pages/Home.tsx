@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { Head } from "vite-react-ssg";
 import { salayverseApps } from "../data/salayverseApps";
 import Expertise from "../components/Expertise";
 import Contact from "../components/Contact";
@@ -9,12 +9,15 @@ import Apps from "../components/Apps";
 import RecentBlogPosts from "../components/RecentBlogs";
 
 export default function Home() {
-  useEffect(() => {
-    document.title = "Salay Abdul Muhaimin Kanton | Web & Desktop App Developer";
-  }, []);
-
   return (
     <>
+      <Head>
+        <title>Salay Abdul Muhaimin Kanton | Web &amp; Desktop App Developer</title>
+        <meta
+          name="description"
+          content="Salay Abdul Muhaimin Kanton builds websites, web apps, and desktop tools for businesses."
+        />
+      </Head>
       <Hero />
       <About />
       <Resume />

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Head } from 'vite-react-ssg';
 import AOS from 'aos';
 import { salayverseApps } from '../data/salayverseApps';
 import AppIcon from '../components/AppIcon';
@@ -26,9 +27,8 @@ export default function Salayverse() {
   const platforms = ['All', 'Web', 'Windows', 'MacOS', 'Linux', 'Android', 'iOS'];
   const categories = ['All', 'Games', 'Apps', 'CRM Tools', 'Showcases'];
 
-  const randomApps = salayverseApps
-    .sort(() => Math.random() - 0.5)
-    .slice(0, 3);
+  const featuredApps = salayverseApps.filter(app => app.isFeatured).slice(0, 3);
+  const randomApps = featuredApps.length ? featuredApps : salayverseApps.slice(0, 3);
 
   const sponsoredApps = salayverseApps.filter(app => app.isSponsored);
   const recentApps = salayverseApps.slice(0, 4);
@@ -44,6 +44,13 @@ export default function Salayverse() {
 
   return (
     <section className="bg-black/40 min-h-screen pt-24 pb-20 px-4 sm:px-6 lg:px-8">
+      <Head>
+        <title>Salayverse | Apps &amp; Games by Salay Abdul Muhaimin Kanton</title>
+        <meta
+          name="description"
+          content="Apps, games, and tools built by Salay Abdul Muhaimin Kanton. Try them in your browser or download them for your computer or phone."
+        />
+      </Head>
       <div className="container mx-auto max-w-7xl">
         <div data-aos="fade-up" className="text-center mb-12">
           <h1 className="text-5xl font-bold text-white mb-4">Salayverse</h1>

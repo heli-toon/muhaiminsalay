@@ -1,15 +1,19 @@
 import { Link } from "react-router-dom";
 import { useEffect } from "react";
+import { Head } from "vite-react-ssg";
 import AOS from "aos";
 
 function ErrorPage() {
   useEffect(() => {
     AOS.init({ duration: 800, once: true, easing: "ease-out" });
-    document.title = "404 - Page Not Found";
   }, []);
 
   return (
     <section className="min-h-screen flex items-center justify-center px-4 py-20 bg-gradient-to-b from-gray-900 via-black to-gray-900">
+      <Head>
+        <title>404 - Page Not Found</title>
+        <meta name="robots" content="noindex" />
+      </Head>
       <div className="container mx-auto max-w-4xl">
         <div className="text-center" data-aos="zoom-out">
           {/* Large 404 Text */}

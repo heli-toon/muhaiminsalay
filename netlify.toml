@@ -4,7 +4,7 @@
 
 [[redirects]]
     from = "/*"
-    to = "/index.html"
+    to = "/__spa/index.html"
     status = 200
 
 [[headers]]

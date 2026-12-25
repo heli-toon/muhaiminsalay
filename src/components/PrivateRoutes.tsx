@@ -6,9 +6,13 @@ import { type ReactNode } from "react";
 const PrivateRoute = ({ children }: { children: ReactNode }) => {
   const auth = useAuth();
 
-  return auth && auth.currentUser && isAdminEmail(auth.currentUser.email)
+  if (!auth || auth.loading) {
+    return null;
+  }
+
+  return auth.currentUser && isAdminEmail(auth.currentUser.email)
     ? children
-    : <Navigate to="/login" />;
+    : <Navigate to="/login" replace />;
 };
 
 export default PrivateRoute;

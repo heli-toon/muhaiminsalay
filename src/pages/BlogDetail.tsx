@@ -1,95 +1,54 @@
 import { useState, useEffect } from "react";
-import { Link, useParams } from "react-router-dom";
-import { collection, query, where, getDocs } from "firebase/firestore";
-import { db } from "../lib/firebase";
+import { Link, useLoaderData, useParams } from "react-router-dom";
+import { Head } from "vite-react-ssg";
+import { fetchBlogBySlug, type BlogRecord } from "../lib/content";
+import { getExcerpt } from "../lib/html";
+import { formatBlogDate } from "../lib/date";
 import AOS from "aos";
 import TagChips from "../components/TagChips"; // added
 
-type Blog = {
-  title: string;
-  slug: string;
-  imageURL: string;
-  imageDesc: string;
-  createdAt: Date;
-  readTime: number;
-  content: string;
-  tags?: string[]; // added
-};
-
-const sanitizeHtml = (rawHtml: string): string => {
-  const parser = new DOMParser();
-  const doc = parser.parseFromString(rawHtml, "text/html");
-
-  const blockedTags = ["script", "iframe", "object", "embed", "style", "link", "form"];
-  blockedTags.forEach((tag) => {
-    doc.querySelectorAll(tag).forEach((element) => element.remove());
-  });
-
-  doc.body.querySelectorAll("*").forEach((element) => {
-    Array.from(element.attributes).forEach((attribute) => {
-      const name = attribute.name.toLowerCase();
-      const value = attribute.value.trim().toLowerCase();
-
-      if (name.startsWith("on")) {
-        element.removeAttribute(attribute.name);
-      }
-
-      if (
-        (name === "href" || name === "src" || name === "xlink:href") &&
-        value.startsWith("javascript:")
-      ) {
-        element.removeAttribute(attribute.name);
-      }
-    });
-  });
-
-  return doc.body.innerHTML;
-};
+type Blog = BlogRecord;
 
 const escapeRegExp = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 export default function BlogDetail() {
   const { slug } = useParams();
-  const [blog, setBlog] = useState<Blog | null>(null);
-  const [loading, setLoading] = useState(true);
+  const loaderData = useLoaderData() as { blog?: Blog | null } | undefined;
+  const loaderBlog =
+    loaderData?.blog && loaderData.blog.slug === slug ? loaderData.blog : null;
+
+  const [fallback, setFallback] = useState<{ slug: string; blog: Blog | null } | null>(null);
+  const matchingFallback = fallback !== null && fallback.slug === slug ? fallback : null;
+  const blog = loaderBlog ?? matchingFallback?.blog ?? null;
+  const loading = !matchingFallback && !blog;
+
   const [searchText, setSearchText] = useState("");
   const [matchCount, setMatchCount] = useState<number | null>(null);
 
   useEffect(() => {
     AOS.init({ duration: 800, once: true, easing: "ease-out" });
-    
+  }, []);
+
+  useEffect(() => {
+    if (!slug || loaderBlog) return;
+
+    let cancelled = false;
+
     const fetchBlog = async () => {
       try {
-        const q = query(collection(db, "blogs"), where("slug", "==", slug));
-        const querySnapshot = await getDocs(q);
-        
-        if (!querySnapshot.empty) {
-          const blogData = querySnapshot.docs[0].data();
-          const mappedBlog: Blog = {
-            title: blogData.title,
-            slug: blogData.slug,
-            imageURL: blogData.imageURL,
-            imageDesc: blogData.imageDesc,
-            createdAt: blogData.createdAt.toDate(),
-            readTime: blogData.readTime,
-            content: sanitizeHtml(String(blogData.content ?? "")),
-            tags: Array.isArray(blogData.tags) ? blogData.tags : [], // added
-          };
-          setBlog(mappedBlog);
-          window.document.title = `${mappedBlog.title} | Blog`;
-        } else {
-          setBlog(null);
-          window.document.title = "Blog Not Found | Blog";
-        }
+        const mappedBlog = await fetchBlogBySlug(slug);
+        if (!cancelled) setFallback({ slug, blog: mappedBlog });
       } catch (error) {
         console.error("Error fetching blog:", error);
-      } finally {
-        setLoading(false);
+        if (!cancelled) setFallback({ slug, blog: null });
       }
     };
-    
+
     fetchBlog();
-  }, [slug]);
+    return () => {
+      cancelled = true;
+    };
+  }, [slug, loaderBlog]);
 
   const clearHighlights = () => {
     const contentElement = document.querySelector(".blog-content");
@@ -187,6 +146,9 @@ export default function BlogDetail() {
   if (loading) {
     return (
       <div className="min-h-screen pt-24 flex items-center justify-center">
+        <Head>
+          <title>Loading... | Blog</title>
+        </Head>
         <div className="text-center">
           <div className="inline-block animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-orange-500 mb-4"></div>
           <p className="text-gray-400">Loading post...</p>
@@ -198,6 +160,10 @@ export default function BlogDetail() {
   if (!blog) {
     return (
       <div className="bg-black/40 min-h-screen pt-24 flex items-center justify-center">
+        <Head>
+          <title>Blog Not Found | Blog</title>
+          <meta name="robots" content="noindex" />
+        </Head>
         <div className="text-center">
           <p className="text-gray-400 mb-4">Post not found</p>
           <Link to="/blog" className="text-orange-500 hover:text-orange-600">
@@ -208,8 +174,18 @@ export default function BlogDetail() {
     );
   }
 
+  const description = getExcerpt(blog.content, 160);
+
   return (
     <div className="bg-black/40 min-h-screen pt-24 pb-20 px-4 sm:px-6 lg:px-8">
+      <Head>
+        <title>{blog.title} | Blog</title>
+        <meta name="description" content={description} />
+        <meta property="og:title" content={blog.title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:type" content="article" />
+        {blog.imageURL && <meta property="og:image" content={blog.imageURL} />}
+      </Head>
       <div className="container mx-auto max-w-7xl">
         <Link
           to="/blog"
@@ -233,7 +209,7 @@ export default function BlogDetail() {
                 <p className="text-gray-500 text-sm mb-4 flex items-center gap-4 flex-wrap">
                   <span className="flex items-center gap-2">
                     <i className="bi bi-calendar text-orange-500"></i>
-                    {blog.createdAt.toDateString()}
+                    {formatBlogDate(blog.createdAt)}
                   </span>
                   <span className="flex items-center gap-2">
                     <i className="bi bi-clock text-orange-500"></i>

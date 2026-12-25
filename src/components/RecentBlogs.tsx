@@ -1,76 +1,42 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
-import { collection, getDocs, query, orderBy, limit } from "firebase/firestore";
-import { db } from "../lib/firebase";
+import { Link, useLoaderData } from "react-router-dom";
+import { fetchRecentBlogs, type BlogRecord } from "../lib/content";
+import { getExcerpt } from "../lib/html";
+import { formatBlogDateShort } from "../lib/date";
 import AOS from "aos";
-
-type Blog = {
-  id: string;
-  slug: string;
-  imageURL: string;
-  imageDesc?: string;
-  title: string;
-  content: string;
-  createdAt: { seconds: number };
-  readTime: number;
-};
 
 interface RecentBlogPostsProps {
   maxPosts?: number;
 }
 
 function RecentBlogPosts({ maxPosts = 3 }: RecentBlogPostsProps) {
-  const [blogs, setBlogs] = useState<Blog[]>([]);
-  const [loading, setLoading] = useState(true);
+  const loaderData = useLoaderData() as { recentBlogs?: BlogRecord[] } | undefined;
+  const [blogs, setBlogs] = useState<BlogRecord[]>(() =>
+    (loaderData?.recentBlogs ?? []).slice(0, maxPosts)
+  );
+  const [loading, setLoading] = useState(loaderData?.recentBlogs === undefined);
 
   useEffect(() => {
     AOS.init({ duration: 800, once: true, easing: "ease-out" });
 
-    const fetchRecentBlogs = async () => {
+    let cancelled = false;
+
+    const fetchRecent = async () => {
       try {
-        const q = query(
-          collection(db, "blogs"),
-          orderBy("createdAt", "desc"),
-          limit(maxPosts)
-        );
-        const querySnapshot = await getDocs(q);
-        const blogsData = querySnapshot.docs.map((doc) => {
-          const data = doc.data();
-          return {
-            id: doc.id,
-            slug: data.slug,
-            imageURL: data.imageURL,
-            imageDesc: data.imageDesc,
-            title: data.title,
-            content: data.content,
-            createdAt: data.createdAt,
-            readTime: data.readTime,
-          } as Blog;
-        });
-        setBlogs(blogsData);
+        const blogsData = await fetchRecentBlogs(maxPosts);
+        if (!cancelled) setBlogs(blogsData);
       } catch (error) {
         console.error("Error fetching recent blogs:", error);
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     };
 
-    fetchRecentBlogs();
+    fetchRecent();
+    return () => {
+      cancelled = true;
+    };
   }, [maxPosts]);
-
-  const stripHtml = (html: string) => {
-    const tmp = document.createElement("DIV");
-    tmp.innerHTML = html;
-    return tmp.textContent || tmp.innerText || "";
-  };
-
-  const getBlogPreview = (content: string): string => {
-    const strippedContent = stripHtml(content);
-    const maxLength = 100;
-    return strippedContent.length > maxLength
-      ? strippedContent.substring(0, maxLength) + "..."
-      : strippedContent;
-  };
 
   if (loading) {
     return (
@@ -150,11 +116,7 @@ function RecentBlogPosts({ maxPosts = 3 }: RecentBlogPostsProps) {
                   <div className="flex items-center gap-4 text-xs text-gray-500 mb-3">
                     <span className="flex items-center gap-1">
                       <i className="bi bi-calendar text-orange-500"></i>
-                      {new Date(blog.createdAt.seconds * 1000).toLocaleDateString('en-US', {
-                        month: 'short',
-                        day: 'numeric',
-                        year: 'numeric'
-                      })}
+                      {formatBlogDateShort(blog.createdAt)}
                     </span>
                     <span className="flex items-center gap-1">
                       <i className="bi bi-clock text-orange-500"></i>
@@ -169,7 +131,7 @@ function RecentBlogPosts({ maxPosts = 3 }: RecentBlogPostsProps) {
 
                   {/* Excerpt */}
                   <p className="text-gray-400 text-sm mb-4 line-clamp-3">
-                    {getBlogPreview(blog.content)}
+                    {getExcerpt(blog.content, 100)}
                   </p>
 
                   {/* Read More Link */}

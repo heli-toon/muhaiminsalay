@@ -1,30 +1,17 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
-import { collection, getDocs, orderBy, query } from "firebase/firestore";
-import { db } from "../lib/firebase";
+import { Link, useLoaderData } from "react-router-dom";
+import { Head } from "vite-react-ssg";
+import { fetchAllBlogs, type BlogRecord } from "../lib/content";
+import { getExcerpt } from "../lib/html";
+import { formatBlogDate } from "../lib/date";
 import Preloader from "../components/Preloader";
 import AOS from "aos";
-import TagChips from "../components/TagChips"; // added
+import TagChips from "../components/TagChips";
 
 export default function Blog() {
-  type Blog = {
-    id: string;
-    slug: string;
-    imageURL: string;
-    imageDesc?: string;
-    title: string;
-    content: string;
-    createdAt: { seconds: number };
-    readTime: number;
-    tags?: string[]; // added
-  };
-
-  const [blogs, setBlogs] = useState<Blog[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    document.title = "Muhaimin Abdul Salay Kanton | Blog";
-  }, []);
+  const loaderData = useLoaderData() as { blogs?: BlogRecord[] } | undefined;
+  const [blogs, setBlogs] = useState<BlogRecord[]>(() => loaderData?.blogs ?? []);
+  const [loading, setLoading] = useState(loaderData?.blogs === undefined);
 
   useEffect(() => {
     AOS.init({
@@ -33,51 +20,24 @@ export default function Blog() {
       easing: "ease-out",
     });
 
+    let cancelled = false;
+
     const fetchBlogs = async () => {
       try {
-        const blogsQuery = query(
-          collection(db, "blogs"),
-          orderBy("createdAt", "desc")
-        );
-        const querySnapshot = await getDocs(blogsQuery);
-        const blogsData = querySnapshot.docs.map((doc) => {
-          const data = doc.data();
-          return {
-            id: doc.id,
-            slug: data.slug,
-            imageURL: data.imageURL,
-            imageDesc: data.imageDesc,
-            title: data.title,
-            content: data.content,
-            createdAt: data.createdAt,
-            readTime: data.readTime,
-            tags: Array.isArray(data.tags) ? data.tags : [], // added
-          } as Blog;
-        });
-        setBlogs(blogsData);
+        const blogsData = await fetchAllBlogs();
+        if (!cancelled) setBlogs(blogsData);
       } catch (error) {
         console.error("Error fetching blogs:", error);
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     };
 
     fetchBlogs();
+    return () => {
+      cancelled = true;
+    };
   }, []);
-
-  const stripHtml = (html: string) => {
-    const tmp = document.createElement("DIV");
-    tmp.innerHTML = html;
-    return tmp.textContent || tmp.innerText || "";
-  };
-
-  const getBlogPreview = (content: string): string => {
-    const strippedContent: string = stripHtml(content);
-    const maxLength: number = 150;
-    return strippedContent.length > maxLength
-      ? strippedContent.substring(0, maxLength) + "..."
-      : strippedContent;
-  };
 
   if (loading) {
     return <Preloader />;
@@ -85,6 +45,13 @@ export default function Blog() {
 
   return (
     <div className="bg-black/40 min-h-screen pt-24 pb-20 px-4 sm:px-6 lg:px-8">
+      <Head>
+        <title>Muhaimin Abdul Salay Kanton | Blog</title>
+        <meta
+          name="description"
+          content="Notes on web development, software tools, and projects I am working on."
+        />
+      </Head>
       <div className="container mx-auto">
         <div data-aos="fade-up" className="text-center mb-16">
           <div className="flex justify-center mb-4">
@@ -107,9 +74,9 @@ export default function Blog() {
             I write about web development, software tools, and things I learn
             while building projects.
           </p>
-          <a 
-            href="https://stackedbymuhaimin.blogspot.com/" 
-            target="_blank" 
+          <a
+            href="https://stackedbymuhaimin.blogspot.com/"
+            target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 text-orange-500 hover:text-orange-600 font-semibold transition-colors duration-300 bg-gray-900/50 px-4 py-2 rounded-full border border-orange-500/30 hover:border-orange-500"
           >
@@ -134,7 +101,7 @@ export default function Blog() {
                 <div className="flex items-center gap-4 text-xs text-gray-400 mb-3">
                   <span className="flex items-center gap-1">
                     <i className="bi bi-calendar"></i>
-                    {new Date(blog.createdAt.seconds * 1000).toDateString()}
+                    {formatBlogDate(blog.createdAt)}
                   </span>
                   <span className="flex items-center gap-1">
                     <i className="bi bi-clock"></i>
@@ -147,10 +114,10 @@ export default function Blog() {
                 </h3>
 
                 <p className="text-gray-400 text-sm mb-4">
-                  {getBlogPreview(blog.content)}
+                  {getExcerpt(blog.content, 150)}
                 </p>
 
-                <TagChips tags={blog.tags} className="mb-4" /> {/* added */}
+                <TagChips tags={blog.tags} className="mb-4" />
 
                 <Link
                   to={`/blog/${blog.slug}`}

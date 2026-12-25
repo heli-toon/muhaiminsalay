@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Head } from 'vite-react-ssg';
 import AOS from 'aos';
 import { salayverseApps } from '../data/salayverseApps';
 import ScreenshotImage from '../components/ScreenshotImage';
@@ -41,6 +42,13 @@ export default function SalayverseSearch() {
 
   return (
     <div className=" min-h-screen pt-24 pb-20 px-4 sm:px-6 lg:px-8">
+      <Head>
+        <title>Search Apps | Salayverse</title>
+        <meta
+          name="description"
+          content="Search Salayverse apps and games by name, category, and platform."
+        />
+      </Head>
       <div className="container mx-auto max-w-7xl">
         <div data-aos="fade-up" className="mb-8">
           <Link
