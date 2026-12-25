@@ -18,7 +18,7 @@ export default function Skills() {
         { name: "HTML 5", icon: "./skills/html.svg" },
         { name: "CSS 3", icon: "./skills/css.svg" },
         { name: "JavaScript", icon: "./skills/javascript.svg" },
-        { name: "Typescript", icon: "./skills/typescript.svg" },
+        { name: "TypeScript", icon: "./skills/typescript.svg" },
         { name: "C++", icon: "./skills/cpp.svg" },
         { name: "Bash", icon: "./skills/bash.svg" },
       ],
@@ -27,7 +27,6 @@ export default function Skills() {
       title: "Frontend",
       skills: [
         { name: "React", icon: "./skills/reactjs.svg" },
-        { name: "Bootstrap", icon: "./skills/bootstrap.svg" },
         { name: "TailwindCSS", icon: "./skills/tailwind.svg" },
         { name: "PostCSS", icon: "./skills/postcss.svg" },
       ],
@@ -37,6 +36,7 @@ export default function Skills() {
       skills: [
         { name: "Expo", icon: "./skills/expo.svg" },
         { name: "React Native", icon: "./skills/react-native.svg" },
+        { name: "Flutter", icon: "./skills/flutter.svg" },
         { name: "Tkinter", icon: "./skills/tkinter.png" },
         { name: "Flet", icon: "./skills/flet.svg" },
       ],

@@ -25,7 +25,7 @@ export default function About() {
                 . I&apos;m a full-stack developer based in Accra, and I&apos;ve
                 spent the last 3 years learning and building software. I make
                 websites and web apps with{" "}
-                <span className="text-white">React, React Native, HTML + CSS</span>{" "}
+                <span className="text-white">TypeScript, React, React Native, HTML + CSS</span>{" "}
                 and <span className="text-white">JavaScript</span> on the front
                 end, and <span className="text-white">Django, Flask</span> and{" "}
                 <span className="text-white">Firebase</span> on the back end.
@@ -33,8 +33,10 @@ export default function About() {
               <p className="text-gray-400 mb-6 leading-relaxed">
                 I also build desktop apps with{" "}
                 <span className="text-white">Tkinter, Flet</span> (Python) and{" "}
-                <span className="text-white">Electron</span> (JavaScript), and
-                I&apos;m learning more about{" "}
+                <span className="text-white">Electron</span> (JavaScript). I
+                have also started learning{" "}
+                <span className="text-white">Flutter</span> for mobile apps,
+                and I&apos;m learning more about{" "}
                 <span className="text-white">Arduino</span> and{" "}
                 <span className="text-white">Raspberry Pi</span> projects.
               </p>
@@ -62,8 +64,8 @@ export default function About() {
               <h6 className="text-white font-bold mb-3">Proficient In</h6>
               <ul className="space-y-2 text-gray-300 text-sm">
                 <li>Python, Flask, Django & Tkinter</li>
-                <li>React, HTML + CSS & JavaScript</li>
-                <li>Bootstrap, Tailwind CSS</li>
+                <li>TypeScript, React, HTML + CSS & JavaScript</li>
+                <li>Tailwind CSS</li>
               </ul>
             </div>
 
@@ -73,14 +75,14 @@ export default function About() {
                 <li>Expo, React Native</li>
                 <li>Git, SQL</li>
                 <li>Electron</li>
+                <li>Flutter</li>
               </ul>
             </div>
 
             <div className="bg-gray-950/95 border-gray-900 rounded-lg p-6 hover:border-orange-600 hover:bg-gray-900 border transition-colors duration-300">
               <h6 className="text-white font-bold mb-3">Basic Knowledge Of</h6>
               <ul className="space-y-2 text-gray-300 text-sm">
-                <li>PHP</li>
-                <li>Bulma, Next.js, Prisma & MongoDB</li>
+                <li>Next.js, Prisma & MongoDB</li>
                 <li>Arduino & Raspberry Pi</li>
               </ul>
             </div>

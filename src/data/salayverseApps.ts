@@ -181,7 +181,7 @@ export const salayverseApps: SalayverseApp[] = [
     id: 'jayshoecare',
     name: 'Jayshoecare',
     actualIcon: '/icons/jayshoecare.png',
-    icon: 'bi-bootstrap',
+    icon: 'bi-bag-check',
     description: "A showcase website for Jay's Shoecare, a sneaker restoration and maintenance service.",
     screenshotLinks: [
       '/screenshots/jayshoecare.png'
