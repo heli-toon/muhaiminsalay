@@ -102,6 +102,7 @@ export const routes: RouteRecord[] = [
     children: [
       { index: true, element: <Blog />, loader: blogsLoader },
       { path: 'portfolio', element: <Home />, loader: recentBlogsLoader },
+      { path: 'p', element: <Home />, loader: recentBlogsLoader },
       { path: 'card', element: <BusinessCard /> },
       { path: 'business-card', element: <BusinessCard /> },
       { path: 'skills', element: <Skills /> },
