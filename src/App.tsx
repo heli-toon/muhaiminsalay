@@ -15,6 +15,7 @@ import { AuthProvider } from './context/AuthContext';
 import Login from './pages/Login';
 import PrivateRoute from './components/PrivateRoutes';
 import BlogEdit from './pages/BlogEdit';
+import AdminDashboard from './pages/AdminDashboard';
 import ErrorPage from './pages/Error404';
 import Prompts from './pages/Prompts';
 import PromptAdmin from './pages/PromptAdmin';
@@ -123,6 +124,7 @@ export const routes: RouteRecord[] = [
       { path: 'login', element: <Login /> },
       { path: 'prompts', element: <Prompts />, loader: promptsLoader },
       { path: 'prompts/admin', element: <PrivateRoute><PromptAdmin /></PrivateRoute> },
+      { path: 'admin', element: <PrivateRoute><AdminDashboard /></PrivateRoute> },
       { path: 'add', element: <PrivateRoute><BlogEdit /></PrivateRoute> },
       { path: 'edit/:slug', element: <PrivateRoute><BlogEdit /></PrivateRoute> },
       { path: 'privacy', element: <PrivacyPolicy /> },

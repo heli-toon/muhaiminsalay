@@ -12,7 +12,7 @@ export default function Login() {
   useEffect(() => {
     if (currentUser) {
       if (isAdminEmail(currentUser.email)) {
-        navigate("/add", { replace: true });
+        navigate("/admin", { replace: true });
       } else {
         setErrorMsg(
           `Signed in as ${currentUser.email}, but this account is not authorized as admin. Please sign in with an authorized admin account (${ADMIN_EMAILS.join(" or ")}).`

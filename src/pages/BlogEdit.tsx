@@ -115,7 +115,7 @@ export default function BlogEdit() {
         await addDoc(collection(db, "blogs"), blogData);
         alert("Blog added successfully!");
       }
-      navigate("/blog");
+      navigate("/admin");
     } catch (error) {
       alert("Error saving blog: " + error);
     }
@@ -136,10 +136,19 @@ export default function BlogEdit() {
   return (
     <section className="bg-gray-900/40 py-12 pt-20">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between mb-6">
-          <h2 className="text-2xl sm:text-3xl font-bold text-white">
-            {slug ? "Edit Blog" : "Add New Blog"}
-          </h2>
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => navigate("/admin")}
+              className="inline-flex items-center gap-2 bg-gray-800 hover:bg-gray-700 text-white font-semibold px-4 py-2 rounded-md transition-colors hover:cursor-pointer"
+            >
+              <i className="bi bi-arrow-left" /> Dashboard
+            </button>
+            <h2 className="text-2xl sm:text-3xl font-bold text-white">
+              {slug ? "Edit Blog" : "Add New Blog"}
+            </h2>
+          </div>
           <button
             className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white font-semibold px-4 py-2 rounded-md transition-colors hover:cursor-pointer"
             onClick={handleLogout}

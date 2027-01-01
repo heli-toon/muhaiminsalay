@@ -1,8 +1,39 @@
 import { useForm, ValidationError } from "@formspree/react";
+import { addDoc, collection, serverTimestamp } from "firebase/firestore";
+import { db } from "../lib/firebase";
 
 export default function ContactForm() {
   // const formApiKey = process.env.REACT_APP_FORMSPREE_API_KEY;
   const [state, handleSubmit] = useForm("mjkbrjeq");
+
+  const submitContactForm = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    // Read the form values before anything awaits: Formspree's handler grabs
+    // them synchronously from the event's currentTarget.
+    const data = new FormData(event.currentTarget);
+    const name = String(data.get("name") ?? "").trim();
+    const email = String(data.get("email") ?? "").trim();
+    const subject = String(data.get("subject") ?? "").trim();
+    const message = String(data.get("message") ?? "").trim();
+
+    // Keep sending the email through Formspree.
+    const formspreeSubmission = handleSubmit(event);
+
+    // Also store a copy in Firestore so it appears in /admin.
+    const dashboardSave = addDoc(collection(db, "messages"), {
+      name,
+      email,
+      subject,
+      message,
+      read: false,
+      createdAt: serverTimestamp(),
+    }).catch((error) => {
+      console.error("Failed to save contact message to dashboard:", error);
+    });
+
+    return Promise.allSettled([formspreeSubmission, dashboardSave]);
+  };
 
   if (state.succeeded) {
     return (
@@ -22,7 +53,7 @@ export default function ContactForm() {
 
   return (
     <form 
-      onSubmit={handleSubmit} 
+      onSubmit={submitContactForm} 
       className="bg-gray-950/95 rounded-lg p-8 border border-gray-800"
       data-aos="fade-up" 
       data-aos-delay="100"

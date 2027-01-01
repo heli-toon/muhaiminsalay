@@ -41,7 +41,7 @@ function removeDefaultHeadTagsShadowedByHelmet(html: string): string {
 const ssgOptions: Partial<ViteReactSSGOptions> = {
   dirStyle: 'nested',
   includedRoutes: (paths) => {
-    const privateRoutes = new Set(['/add', '/prompts/admin'])
+    const privateRoutes = new Set(['/admin', '/add', '/prompts/admin'])
     return paths.filter((rawPath) => {
       const path = normalizeRoutePath(rawPath)
       if (privateRoutes.has(path)) return false
